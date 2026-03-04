@@ -310,6 +310,8 @@ const chapters=[
 
 '<div class="tip"><strong>console.log() とは？</strong><br>結果を画面（コンソール）に表示する命令。<code>console.log("こんにちは")</code> で「こんにちは」と表示される。</div>'+
 
+'<div class="tip"><strong>コードの書き方ルール</strong><br><code>;</code>（セミコロン）= 文の終わり。なくても動くことが多いが、つけるのが安全。<br><code>//</code> = コメント。その行の <code>//</code> より右は無視される（メモ書き用）。</div>'+
+
 info('TSの仕組み',
 '<pre><code>// JavaScript — 何でも入る\nlet age = 25;\nage = "二十五";  // エラーにならない\n\n// TypeScript — 型で守る\nlet age: number = 25;\nage = "二十五";  // コンパイルエラー！</code></pre>'+
 '<p>TypeScriptは<strong>コンパイラ（tsc）</strong>でJavaScriptに変換して実行する。型アノテーションはコンパイル時に消える。</p>')+
@@ -416,6 +418,10 @@ quiz(3, '<code>null === undefined</code> と <code>null == undefined</code> の�
 
 '<div class="tip"><strong>文字列の結合</strong><br><code>+</code> 演算子で文字列をつなげられる: <code>"Hello, " + "太郎"</code> → <code>"Hello, 太郎"</code></div>'+
 
+'<div class="tip"><strong>return とは？</strong><br>関数の中で <code>return 値;</code> と書くと、その値を呼び出し元に返す。return がないと <code>undefined</code>（未定義）が返る。<br>return した時点で関数の実行は終了する（その後のコードは実行されない）。</div>'+
+
+'<div class="tip"><strong>typeof val === "string" の読み方</strong><br>「val の型が文字列かどうか」を調べている。<code>typeof val</code> は型名の文字列（"string", "number" 等）を返すので、それを <code>===</code> で比較する。</div>'+
+
 info('関数型の書き方（TypeScript）',
 '<pre><code>// 引数と戻り値に型をつける\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\n// 省略可能引数 (?)\nfunction log(msg: string, prefix?: string): void {\n  console.log((prefix || "") + msg);\n}\n\n// void = 戻り値がないことを示す型</code></pre>')+
 
@@ -466,6 +472,10 @@ quiz(3, '名前と年齢を受け取り <code>"○○は△△歳"</code> を返
 '<div class="tip"><strong>デフォルト引数</strong><br>引数に初期値を設定できる。省略時にその値が使われる。<br>例: <code>function greet(name, greeting = "こんにちは") { ... }</code><br><code>greet("太郎")</code> → greeting は "こんにちは" になる</div>'+
 
 '<div class="tip"><strong>.toUpperCase()</strong><br>文字列を大文字に変換するメソッド。<code>"hello".toUpperCase()</code> → <code>"HELLO"</code></div>'+
+
+'<div class="tip"><strong>** 演算子（べき乗）</strong><br><code>2 ** 3</code> は「2の3乗」= 8。<code>5 ** 2</code> は「5の2乗」= 25。<br>掛け算 <code>*</code> とは別物。<code>Math.pow(2, 3)</code> と同じ結果。</div>'+
+
+'<div class="tip"><strong>.repeat(回数)</strong><br>文字列を指定回数繰り返す。<br>例: <code>"abc".repeat(3)</code> → <code>"abcabcabc"</code></div>'+
 
 info('型推論のルール',
 '<pre><code>// 明示的アノテーション（型を自分で書く）\nlet name: string = "太郎";\n\n// 型推論（TypeScriptが自動で判断）\nlet name = "太郎";  // string と推論される\n\n// const は リテラル型 に推論される\nconst x = 42;       // 型は number ではなく 42\nconst s = "hello";   // 型は string ではなく "hello"\n\n// let は広い型、const は狭い型（リテラル型）に推論される</code></pre>')+
@@ -519,7 +529,17 @@ quiz(3, 'デフォルト引数を使った関数 <code>repeat</code> を作ろ�
 
 '<div class="tip"><strong>.reduce(集約, 初期値)</strong><br>全要素を1つの値にまとめる。<br>例: <code>[1,2,3].reduce((合計, n) => 合計 + n, 0)</code> → <code>6</code></div>'+
 
+'<div class="tip"><strong>.push(値)</strong><br>配列の末尾に要素を追加する。元の配列を直接変更する。<br>例: <code>arr.push("新要素")</code></div>'+
+
+'<div class="tip"><strong>.join(区切り文字)</strong><br>配列の全要素を区切り文字でつなげて1つの文字列にする。<br>例: <code>["a","b","c"].join(", ")</code> → <code>"a, b, c"</code></div>'+
+
+'<div class="tip"><strong>.startsWith(文字列)</strong><br>文字列が指定の文字列で始まるかを true/false で返す。<br>例: <code>"apple".startsWith("a")</code> → <code>true</code></div>'+
+
+'<div class="tip"><strong>% 演算子（余り）</strong><br>割り算の余りを求める。<code>7 % 3</code> → <code>1</code>（7÷3=2余り1）。<br>偶数判定: <code>n % 2 === 0</code>、奇数判定: <code>n % 2 !== 0</code></div>'+
+
 '<div class="tip"><strong>JSON.stringify()</strong><br>配列やオブジェクトを見やすい文字列に変換する。<br>例: <code>JSON.stringify([1,2,3])</code> → <code>"[1,2,3]"</code></div>'+
+
+'<div class="tip"><strong>メソッドチェーン</strong><br>メソッドを <code>.</code> でつなげて連続で呼べる。<br>例: <code>arr.filter(...).map(...)</code> — filter の結果に対して map を実行。<br>左から順番に実行される。</div>'+
 
 info('配列・タプルの型（TypeScript）',
 '<pre><code>// 配列: 同じ型の要素が並ぶ\nlet nums: number[] = [1, 2, 3];\nlet names: string[] = ["太郎", "花子"];\n\n// タプル: 要素ごとに型が決まった固定長配列\nlet pair: [string, number] = ["太郎", 25];\n// pair[0] は string, pair[1] は number</code></pre>')+
@@ -571,7 +591,15 @@ quiz(3, '配列 <code>[3, 1, 4, 1, 5, 9]</code> から奇数だけを filter で
 
 '<div class="tip"><strong>スプレッド構文 ...</strong><br>オブジェクトや配列の中身を展開してコピー・合体する。<br>例: <code>{ ...user, age: 30 }</code> → user のコピーに age を上書き</div>'+
 
-'<div class="tip"><strong>Object.entries() + for...of</strong><br><code>Object.entries(obj)</code> はキーと値のペアを配列で返す。<code>for...of</code> でループできる。<br>例: <code>for (const [key, val] of Object.entries(obj)) { ... }</code></div>'+
+'<div class="tip"><strong>Object.keys(obj)</strong><br>オブジェクトのキー（プロパティ名）を配列で返す。<br>例: <code>Object.keys({a:1, b:2})</code> → <code>["a", "b"]</code></div>'+
+
+'<div class="tip"><strong>Object.entries() + for...of</strong><br><code>Object.entries(obj)</code> はキーと値のペアを <code>[キー, 値]</code> の配列で返す。<br><code>for...of</code> でループできる。<code>const [key, val]</code> はペアを2つの変数に分ける書き方（分割代入）。<br>例: <code>for (const [key, val] of Object.entries({x:1})) { ... }</code> → key="x", val=1</div>'+
+
+'<div class="tip"><strong>obj["キー名"] （ブラケットアクセス）</strong><br><code>user.name</code> と <code>user["name"]</code> は同じ結果。<br>ブラケットの中に変数を入れれば、動的にキーを指定できる: <code>user[変数名]</code></div>'+
+
+'<div class="tip"><strong>&amp;&amp;（AND演算子）</strong><br>2つの条件が<strong>両方とも true</strong> のとき true を返す。<br>例: <code>typeof obj.name === "string" && typeof obj.age === "number"</code><br>→ name が文字列 <strong>かつ</strong> age が数値のときだけ true。</div>'+
+
+'<div class="tip"><strong>バリデーション関数とは？</strong><br>データが正しい形式かどうかをチェックする関数。true（正しい）/ false（不正）を返す。<br>例: ユーザー登録フォームで「名前が空でないか」「年齢が数値か」を確認する処理。<br>TypeScript では interface で型を定義するが、実行時チェックにはバリデーション関数が必要。</div>'+
 
 info('interface と type の書き方（TypeScript）',
 '<pre><code>// interface: オブジェクトの形を定義\ninterface User {\n  name: string;\n  age: number;\n  email?: string;  // ? は省略可能\n}\n\n// type: 型に名前をつける（より自由度が高い）\ntype Point = { x: number; y: number; };\n\n// type はユニオンも作れる\ntype ID = string | number;\n\n// interface は extends で拡張できる\ninterface Admin extends User {\n  role: string;\n}</code></pre>')+
@@ -622,6 +650,14 @@ quiz(3, 'オブジェクト <code>{a: 1, b: 2}</code> と <code>{b: 3, c: 4}</co
 
 '<div class="tip"><strong>.padStart(長さ, 埋め文字)</strong><br>文字列の先頭を指定の文字で埋めて、指定の長さにする。<br>例: <code>"42".padStart(5, "0")</code> → <code>"00042"</code></div>'+
 
+'<div class="tip"><strong>Math.PI</strong><br>円周率（約 3.14159）の定数。面積の計算で使う: 円の面積 = <code>Math.PI * 半径 ** 2</code></div>'+
+
+'<div class="tip"><strong>.toFixed(桁数)</strong><br>数値を指定した小数桁数の文字列に変換する。<br>例: <code>(3.14159).toFixed(2)</code> → <code>"3.14"</code></div>'+
+
+'<div class="tip"><strong>.length（文字列の長さ）</strong><br>文字列の文字数を返す。<br>例: <code>"hello".length</code> → <code>5</code></div>'+
+
+'<div class="tip"><strong>! 演算子（NOT / 反転）</strong><br>true を false に、false を true に反転する。<br>例: <code>!true</code> → <code>false</code>、<code>!false</code> → <code>true</code></div>'+
+
 info('ユニオン型とリテラル型',
 '<pre><code>// ユニオン型: 複数の型のどれか\nlet id: string | number;\nid = "abc";  // OK\nid = 123;    // OK\n\n// リテラル型: 特定の値だけ\nlet direction: "up" | "down" | "left" | "right";\ndirection = "up";    // OK\n// direction = "back";  // エラー！\n\n// Discriminated Union（判別可能ユニオン）\ntype Shape =\n  | { kind: "circle"; radius: number }\n  | { kind: "rect"; width: number; height: number };\n\nfunction area(s: Shape): number {\n  if (s.kind === "circle") return Math.PI * s.radius ** 2;\n  return s.width * s.height;  // rect と推論される\n}</code></pre>')+
 
@@ -669,6 +705,12 @@ quiz(3, '配列 <code>[1, "two", 3, "four", 5]</code> から数値だけを <cod
 '<div class="analogy">📦 「中身はなんでもいいけど、入れたものと同じものが出てくる箱」。ジェネリクスは型を変数のように扱い、入力と出力の型の関係を保証する。</div>'+
 
 '<div class="tip"><strong>プロパティ短縮</strong><br><code>{ value, label }</code> は <code>{ value: value, label: label }</code> の省略形。<br>変数名とキー名が同じなら、省略して書ける。</div>'+
+
+'<div class="tip"><strong>for...of ループ</strong><br>配列の各要素を順番に取り出してループする。<br><code>for (const item of [1,2,3]) { console.log(item); }</code> → 1, 2, 3 が順に表示。<br>通常の for (let i=0; ...) より読みやすい。</div>'+
+
+'<div class="tip"><strong>関数を引数に渡す</strong><br>関数も値の一種なので、別の関数の引数として渡せる（高階関数）。<br>例: <code>myMap([1,2], x => x * 2)</code> — <code>x => x * 2</code> という関数を myMap に渡している。<br>myMap の中で <code>fn(item)</code> と呼ぶことで、渡された関数が実行される。</div>'+
+
+'<div class="tip"><strong>_ （アンダースコア変数）</strong><br><code>(_, i)</code> のように <code>_</code> を使うのは「この引数は使わない」という慣習。<br>例: <code>arr.filter((_, i) => i !== 1)</code> — 要素の値は使わず、インデックス i だけ使う。</div>'+
 
 info('ジェネリクスの書き方',
 '<pre><code>// ジェネリック関数\nfunction first&lt;T&gt;(arr: T[]): T | undefined {\n  return arr[0];\n}\nfirst([1, 2, 3]);      // T = number\nfirst(["a", "b"]);     // T = string\n\n// ジェネリック型\ninterface Box&lt;T&gt; {\n  value: T;\n  label: string;\n}\nconst numBox: Box&lt;number&gt; = { value: 42, label: "answer" };\n\n// 制約付きジェネリクス\nfunction getLength&lt;T extends { length: number }&gt;(x: T): number {\n  return x.length;\n}\ngetLength("hello");  // OK (stringにはlengthがある)\ngetLength([1, 2]);   // OK\n// getLength(42);    // エラー！(numberにlengthはない)</code></pre>')+
@@ -720,7 +762,11 @@ quiz(3, '配列とインデックスを受け取り、その要素を除外し�
 
 '<div class="tip"><strong>switch文</strong><br>値に応じて処理を切り替える（if/else の多分岐版）。<br><code>switch (値) { case "A": ...; break; case "B": ...; break; }</code></div>'+
 
-'<div class="tip"><strong>分割代入</strong><br>オブジェクトから値を変数に取り出す。<code>const { name, age } = user;</code><br><code>const { b, ...rest } = obj;</code> — b を取り出し、残りを rest にまとめる</div>'+
+'<div class="tip"><strong>分割代入</strong><br>オブジェクトから値を変数に取り出す。<code>const { name, age } = user;</code><br><code>const { b, ...rest } = obj;</code> — b を取り出し、残りを rest にまとめる（rest パターン）</div>'+
+
+'<div class="tip"><strong>.includes(値)</strong><br>配列に指定の値が含まれているかを true/false で返す。<br>例: <code>["a","b","c"].includes("b")</code> → <code>true</code></div>'+
+
+'<div class="tip"><strong>Object.fromEntries()</strong><br><code>[["a",1],["b",2]]</code> のようなペア配列をオブジェクトに変換する。<code>Object.entries()</code> の逆操作。<br>例: <code>Object.fromEntries([["x",10]])</code> → <code>{x: 10}</code></div>'+
 
 info('主要ユーティリティ型',
 '<table>'+
@@ -781,6 +827,12 @@ quiz(3, '<code>Object.freeze()</code> したオブジェクトのプロパティ
 
 '<div class="tip"><strong>.find(条件) / .findIndex(条件)</strong><br><code>.find()</code>: 条件に合う<strong>最初の要素</strong>を返す（見つからなければ undefined）。<br><code>.findIndex()</code>: 条件に合う最初の要素の<strong>インデックス</strong>を返す（見つからなければ -1）。</div>'+
 
+'<div class="tip"><strong>.split(区切り文字)</strong><br>文字列を区切り文字で分割して配列にする。.join() の逆操作。<br>例: <code>"hello world".split(" ")</code> → <code>["hello", "world"]</code></div>'+
+
+'<div class="tip"><strong>.forEach(関数)</strong><br>配列の各要素に対して関数を実行する。map と違い、新しい配列は返さない（戻り値なし）。<br>例: <code>[1,2,3].forEach(n => console.log(n))</code> → 1, 2, 3 を順に表示</div>'+
+
+'<div class="tip"><strong>reduce の分割代入</strong><br><code>.reduce((acc, {k, v}) => ...)</code> の <code>{k, v}</code> は、各要素のオブジェクトからプロパティを直接取り出す書き方。<br><code>{k:"a", v:1}</code> が渡されると k="a", v=1 になる。<code>item.k</code>, <code>item.v</code> と書くのと同じ。</div>'+
+
 challenge(
   '<strong>総合1 — データ変換パイプライン:</strong> 文字列配列 <code>["hello world", "foo bar", "type script"]</code> を受け取り、各要素の「単語の先頭を大文字にする」変換をして返す関数 <code>titleCase</code> を作ろう。',
   '', '各文字列を split(" ") で分割 → 各単語の先頭を toUpperCase → join(" ")',
@@ -835,7 +887,7 @@ function render(){
   document.getElementById('nav').innerHTML=chapters.map(ch=>'<a href="#'+ch.id+'" data-ch="'+ch.id+'">'+ch.title+'</a>').join('');
   document.getElementById('app').innerHTML=chapters.map((ch,i)=>'<div class="chapter" id="'+ch.id+'"><div class="ch-header" onclick="togCh(\''+ch.id+'\')"><h2>'+ch.title+'</h2><span class="time">'+ch.time+'</span><span class="ch-toggle">▼</span></div><div class="ch-body"><div class="ch-content">'+ch.content+'</div></div></div>').join('');
 }
-function togCh(id){const el=document.getElementById(id);const w=el.classList.contains('open');document.querySelectorAll('.chapter.open').forEach(c=>c.classList.remove('open'));if(!w)el.classList.add('open');}
+function togCh(id){const el=document.getElementById(id);el.classList.toggle('open');}
 
 // ─── CODE engine ───
 function run(id){
@@ -925,7 +977,7 @@ window.addEventListener('scroll',()=>{const y=scrollY+150;let a=null;chapters.fo
 function updateProgress(){const opened=document.querySelectorAll('.chapter.open').length;document.getElementById('pbar').style.width=Math.round((opened/chapters.length)*100)+'%';}
 
 render();
-togCh('ch1');
+chapters.forEach(ch=>togCh(ch.id));
 </script>
 
 <!-- Console Panel -->
