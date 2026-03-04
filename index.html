@@ -210,27 +210,30 @@ li{margin-bottom:4px}
 // Infrastructure
 // ═══════════════════════════════════════
 let bid=0;const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// Calculate height from code: lines * lineHeight + padding
+function codeH(code){const lines=code.split('\n').length;return (lines*22)+28;}
+
 
 // ─── CODE mode blocks ───
 function demo(desc,code){
-  const id='b'+(bid++);
+  const id='b'+(bid++);const h=codeH(code);
   return '<div class="block demo"><div class="block-label">写経してみよう</div>' +
     (desc?'<div class="block-desc">'+desc+'</div>':'')+
     '<div class="demo-split">'+
       '<div class="demo-pane ref"><div class="demo-pane-label">📖 見本</div>'+
-        '<textarea class="demo-ref-code" readonly>'+E(code)+'</textarea></div>'+
+        '<textarea class="demo-ref-code" readonly style="height:'+h+'px">'+E(code)+'</textarea></div>'+
       '<div class="demo-pane write"><div class="demo-pane-label">⌨️ ここに写そう</div>'+
-        '<textarea class="editor" id="'+id+'" placeholder="左の見本を見ながら書いてみよう"></textarea></div>'+
+        '<textarea class="editor" id="'+id+'" placeholder="左の見本を見ながら書いてみよう" style="height:'+h+'px"></textarea></div>'+
     '</div>'+
     '<div class="block-bar"><button class="btn btn-run" onclick="run(\''+id+'\')">▶ 実行</button></div>'+
     '<div class="output" id="'+id+'_o"></div></div>';
 }
 
 function challenge(desc,starter,hint,answer){
-  const id='b'+(bid++);
+  const id='b'+(bid++);const h=codeH(answer);
   return '<div class="block challenge"><div class="block-label">チャレンジ</div>'+
     '<div class="block-desc">'+desc+'</div>'+
-    '<textarea class="editor" id="'+id+'" placeholder="ここにコードを書こう">'+E(starter||'')+'</textarea>'+
+    '<textarea class="editor" id="'+id+'" placeholder="ここにコードを書こう" style="min-height:'+h+'px">'+E(starter||'')+'</textarea>'+
     '<div class="block-bar"><button class="btn btn-run" onclick="run(\''+id+'\')">▶ 実行</button>'+
     '<button class="btn btn-hint" onclick="tog(\''+id+'_h\')">ヒント</button>'+
     '<button class="btn btn-answer" onclick="tog(\''+id+'_a\')">答えを見る</button></div>'+
@@ -240,11 +243,11 @@ function challenge(desc,starter,hint,answer){
 }
 
 function quiz(num,prompt,expected,starter,hints,answer,isReview){
-  const id='b'+(bid++);const eid=id+'_exp';
+  const id='b'+(bid++);const eid=id+'_exp';const h=codeH(answer);
   return '<div class="block quiz-block"><div class="quiz-num'+(isReview?' review':'')+'">'+(isReview?'復習 ':'')+'Q'+num+'</div>'+
     '<div class="block-desc">'+prompt+'</div>'+
     '<div class="expected-box"><strong>期待される出力:</strong><br><code>'+E(expected)+'</code></div>'+
-    '<textarea class="editor" id="'+id+'" placeholder="// ここにコードを書こう">'+E(starter||'')+'</textarea>'+
+    '<textarea class="editor" id="'+id+'" placeholder="// ここにコードを書こう" style="min-height:'+h+'px">'+E(starter||'')+'</textarea>'+
     '<div class="block-bar"><button class="btn btn-run" onclick="run(\''+id+'\')">▶ 実行</button>'+
     '<button class="btn btn-check" onclick="check(\''+id+'\',\''+eid+'\')">✓ 答え合わせ</button>'+
     (hints[0]?'<button class="btn btn-hint" onclick="tog(\''+id+'_h1\')">ヒント1</button>':'')+
@@ -922,23 +925,6 @@ window.addEventListener('scroll',()=>{const y=scrollY+150;let a=null;chapters.fo
 function updateProgress(){const opened=document.querySelectorAll('.chapter.open').length;document.getElementById('pbar').style.width=Math.round((opened/chapters.length)*100)+'%';}
 
 render();
-
-// Auto-resize textareas to fit their content
-function autoResize(ta){
-  ta.style.height='0';
-  ta.style.height=Math.max(60,ta.scrollHeight)+'px';
-}
-function resizeAllIn(root){
-  root.querySelectorAll('.demo-ref-code,.editor').forEach(ta=>{
-    if(ta.value||ta.classList.contains('demo-ref-code'))autoResize(ta);
-  });
-}
-// Listen for input to grow editors as user types
-document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.editor'))autoResize(e.target);});
-// Re-measure when chapter opens
-const _togCh=togCh;
-window.togCh=function(id){_togCh(id);requestAnimationFrame(()=>{const el=document.getElementById(id);if(el)resizeAllIn(el);});};
-
 togCh('ch1');
 </script>
 
